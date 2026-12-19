@@ -20,13 +20,13 @@
         {{ __('site.nav.skip') }}
     </a>
 
-    <x-site.header />
+    <x-site.header :companies="$companies" />
 
     <main id="content" class="grow">
         {{ $slot }}
     </main>
 
-    <x-site.footer />
+    <x-site.footer :companies="$companies" />
     <x-site.whatsapp-button />
 </body>
 </html>

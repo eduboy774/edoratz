@@ -3,8 +3,8 @@
 /*
 | Group details used by the header, footer and WhatsApp links.
 |
-| Temporary home: Phase 2 moves the companies to the database and
-| Phase 6 moves the contact details to the admin settings screen (FR-19).
+| Companies are in the database. Phase 6 moves the contact details
+| to the admin settings screen (FR-19).
 */
 
 return [
@@ -26,16 +26,11 @@ return [
 
     'address' => 'Wajenzi, Dodoma, Tanzania',
 
-    // slug => brand name and Lucide icon, in menu order.
-    // Taglines are in lang/{locale}/site.php under "companies".
-    'companies' => [
-        'tonics' => ['name' => 'Edora Tonics', 'icon' => 'lucide-smartphone'],
-        'host' => ['name' => 'Edora Host', 'icon' => 'lucide-server'],
-        'sms' => ['name' => 'Edora SMS', 'icon' => 'lucide-message-square-text'],
-        'systems' => ['name' => 'Edora Systems', 'icon' => 'lucide-code-xml'],
-        'academy' => ['name' => 'Edora Academy', 'icon' => 'lucide-graduation-cap'],
-        'cosmetics' => ['name' => 'Edora Cosmetics', 'icon' => 'lucide-spray-can'],
-        'apartments' => ['name' => 'Edora Apartments', 'icon' => 'lucide-building-2'],
+    // The first super admin, created by "php artisan db:seed".
+    'admin' => [
+        'name' => env('ADMIN_NAME', 'Edora Admin'),
+        'email' => env('ADMIN_EMAIL'),
+        'password' => env('ADMIN_PASSWORD'),
     ],
 
 ];

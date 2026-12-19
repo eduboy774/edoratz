@@ -1,3 +1,5 @@
+@props(['companies'])
+
 @php
     $link = 'inline-flex min-h-11 items-center text-[15px] text-slate-300 hover:text-white';
     $mobileLink = 'flex min-h-12 items-center gap-3 text-slate-200 hover:text-white';
@@ -26,14 +28,14 @@
 
                 <ul id="companies-menu" x-show="open" x-transition.opacity style="display: none"
                     class="absolute left-0 top-full mt-2 w-80 rounded-card border border-navy-line bg-navy-light p-3 shadow-xl">
-                    @foreach (config('edora.companies') as $slug => $company)
+                    @foreach ($companies as $company)
                         <li>
-                            <a href="{{ $slug === 'academy' ? route('academy') : route('companies.show', $slug) }}"
+                            <a href="{{ $company->url }}"
                                class="flex items-center gap-3 rounded-button px-3 py-2.5 text-white hover:bg-navy">
-                                <x-dynamic-component :component="$company['icon']" class="icon size-6 shrink-0 text-cyan" aria-hidden="true" />
+                                <x-dynamic-component :component="$company->icon" class="icon size-6 shrink-0 text-cyan" aria-hidden="true" />
                                 <span>
-                                    <span class="block text-[15px] font-semibold">{{ $company['name'] }}</span>
-                                    <span class="block text-[13px] text-slate-300">{{ __("site.companies.{$slug}") }}</span>
+                                    <span class="block text-[15px] font-semibold">{{ $company->name }}</span>
+                                    <span class="block text-[13px] text-slate-300">{{ $company->tagline }}</span>
                                 </span>
                             </a>
                         </li>
@@ -67,11 +69,11 @@
             <a href="{{ route('about') }}" class="{{ $mobileLink }}">{{ __('site.nav.about') }}</a>
             <a href="{{ route('companies.index') }}" class="{{ $mobileLink }}">{{ __('site.nav.all_companies') }}</a>
             <ul class="mb-2 border-l border-navy-line pl-4 sm:columns-2">
-                @foreach (config('edora.companies') as $slug => $company)
+                @foreach ($companies as $company)
                     <li>
-                        <a href="{{ $slug === 'academy' ? route('academy') : route('companies.show', $slug) }}" class="{{ $mobileLink }}">
-                            <x-dynamic-component :component="$company['icon']" class="icon size-5 shrink-0 text-cyan" aria-hidden="true" />
-                            {{ $company['name'] }}
+                        <a href="{{ $company->url }}" class="{{ $mobileLink }}">
+                            <x-dynamic-component :component="$company->icon" class="icon size-5 shrink-0 text-cyan" aria-hidden="true" />
+                            {{ $company->name }}
                         </a>
                     </li>
                 @endforeach

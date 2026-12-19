@@ -23,7 +23,7 @@ Filament has no official translation plugin after version 3, so admin forms need
 ## Phases (SRS section 11.2)
 
 - [x] 1. Setup: base layout, languages, admin sign-in page
-- [ ] 2. Data and seed
+- [x] 2. Data and seed: hero, share and gallery images use medialibrary collections on Company and Page, so there is no hero_image column
 - [ ] 3. Public pages (replace resources/views/placeholder.blade.php)
 - [ ] 4. Forms
 - [ ] 5. Admin panel

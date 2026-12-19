@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Company;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +21,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // The header and footer list the companies on every page; the layout passes them on.
+        View::composer(['components.layout', 'home'], function ($view) {
+            $view->with('companies', Company::visible()->get());
+        });
     }
 }

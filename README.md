@@ -16,7 +16,8 @@ composer install
 cp .env.example .env
 php artisan key:generate
 touch database/database.sqlite
-php artisan migrate
+# Fill in ADMIN_EMAIL and ADMIN_PASSWORD in .env, then:
+php artisan migrate --seed
 npm install
 npm run build
 ```
@@ -28,7 +29,8 @@ php artisan serve     # http://localhost:8000
 npm run dev           # in a second terminal, reloads the page as you edit
 ```
 
-The admin panel is at `/admin`. Create a local sign-in with `php artisan make:filament-user`.
+The admin panel is at `/admin`. `php artisan db:seed` creates the first super admin from the `ADMIN_` values in
+`.env`. Running it again only adds missing content; it never overwrites edits or an existing password.
 
 ## Test
 
@@ -40,7 +42,8 @@ php artisan test
 
 | What | Where |
 | --- | --- |
-| Phone numbers, WhatsApp number, company list | `config/edora.php` |
+| Phone numbers, WhatsApp number, address | `config/edora.php` |
+| Starting companies, services and page text | `database/seeders/` |
 | English and Kiswahili text | `lang/en/site.php`, `lang/sw/site.php` |
 | Header, footer, logo, WhatsApp button | `resources/views/components/site/` |
 | Brand colours and font | `resources/css/app.css` |

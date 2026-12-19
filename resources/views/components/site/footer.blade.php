@@ -1,3 +1,5 @@
+@props(['companies'])
+
 @php($link = 'inline-flex min-h-11 items-center text-slate-300 hover:text-white')
 
 {{-- Extra bottom padding keeps the floating WhatsApp button off the last line --}}
@@ -11,9 +13,9 @@
         <nav aria-labelledby="footer-companies" class="lg:col-span-2">
             <h2 id="footer-companies" class="font-bold text-amber">{{ __('site.nav.companies') }}</h2>
             <ul class="mt-2 grid grid-cols-1 gap-x-8 lg:grid-cols-2">
-                @foreach (config('edora.companies') as $slug => $company)
+                @foreach ($companies as $company)
                     <li>
-                        <a href="{{ $slug === 'academy' ? route('academy') : route('companies.show', $slug) }}" class="{{ $link }}">{{ $company['name'] }}</a>
+                        <a href="{{ $company->url }}" class="{{ $link }}">{{ $company->name }}</a>
                     </li>
                 @endforeach
             </ul>
