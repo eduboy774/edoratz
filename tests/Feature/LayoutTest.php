@@ -2,8 +2,9 @@
 
 use App\Models\Company;
 use Database\Seeders\CompanySeeder;
+use Database\Seeders\PageSeeder;
 
-beforeEach(fn () => $this->seed(CompanySeeder::class));
+beforeEach(fn () => $this->seed([CompanySeeder::class, PageSeeder::class]));
 
 dataset('public pages', [
     '/', '/about', '/companies', '/companies/tonics', '/companies/host', '/companies/sms', '/companies/systems',
