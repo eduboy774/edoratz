@@ -25,5 +25,12 @@ class AppServiceProvider extends ServiceProvider
         View::composer('components.layout', function ($view) {
             $view->with('companies', Company::visible()->get());
         });
+
+        // The enquiry form is on several pages and always offers every visible company and its services.
+        View::composer('components.enquiry-form', function ($view) {
+            $view->with('companies', Company::visible()
+                ->with(['services' => fn ($query) => $query->where('is_active', true)])
+                ->get());
+        });
     }
 }
