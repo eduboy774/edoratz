@@ -1,7 +1,5 @@
 @props(['company' => null])
 
-@php($whatsapp = $company ? \App\Support\WhatsApp::forCompany($company) : \App\Support\WhatsApp::link())
-
 <section id="contact" class="scroll-mt-4 px-4 py-16 sm:px-6 lg:py-20">
     <div class="mx-auto grid max-w-site gap-10 lg:grid-cols-[1fr_1.3fr]">
         <div>
@@ -34,14 +32,9 @@
             </dl>
         </div>
 
-        {{-- Phase 4 puts the enquiry form here (FR-10) --}}
-        <div class="flex flex-col items-start justify-center rounded-card border border-line bg-white p-7 sm:p-10">
+        <div id="enquiry" class="scroll-mt-4 rounded-card border border-line bg-white p-5 sm:p-8">
             <h3 class="text-2xl font-extrabold">{{ __('site.contact.card_title') }}</h3>
-            <p class="mt-3 max-w-md leading-relaxed text-muted">{{ __('site.contact.card_text') }}</p>
-            <a href="{{ $whatsapp }}" target="_blank" rel="noopener" class="btn mt-6 bg-navy text-white hover:bg-teal">
-                <x-lucide-message-circle class="icon size-6" aria-hidden="true" />
-                {{ $company?->cta_label ?? __('site.whatsapp.button') }}
-            </a>
+            <x-enquiry-form :company="$company" class="mt-6" />
         </div>
     </div>
 </section>

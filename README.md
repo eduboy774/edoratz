@@ -30,6 +30,13 @@ php artisan serve     # http://localhost:8000
 npm run dev           # in a second terminal, reloads the page as you edit
 ```
 
+PHP often accepts uploads of only 2 MB. To test the Academy form with a CV of up to 5 MB, start the site with
+`PHP_INI_SCAN_DIR=":$PWD/public" php artisan serve`. On cPanel, `public/.user.ini` does this.
+
+Staff emails about new enquiries go to every super admin and to the managers of that company. They wait in a queue:
+send them with `php artisan queue:work`, or with `php artisan schedule:run` from cron every minute on the server.
+With `MAIL_MAILER=log` they are written to `storage/logs/laravel.log` instead of being sent.
+
 The admin panel is at `/admin`. `php artisan db:seed` creates the first super admin from the `ADMIN_` values in
 `.env`. Running it again only adds missing content; it never overwrites edits or an existing password.
 

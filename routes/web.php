@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AcademyController;
+use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +19,10 @@ Route::get('/language/{locale}', function (string $locale) {
     return redirect()->back(fallback: route('home'));
 })->whereIn('locale', array_keys(config('edora.locales')))->name('language');
 
-// Placeholders so the menu links work. Phase 4 replaces them with the real pages.
-Route::view('/academy', 'placeholder', ['titleKey' => 'site.nav.academy'])->name('academy');
-Route::view('/academy/apply', 'placeholder', ['titleKey' => 'site.nav.apply'])->name('academy.apply');
+Route::post('/enquiries', [EnquiryController::class, 'store'])->name('enquiries.store');
+Route::get('/contact/thanks', [EnquiryController::class, 'thanks'])->name('enquiries.thanks');
+
+Route::get('/academy', [AcademyController::class, 'index'])->name('academy');
+Route::get('/academy/apply', [AcademyController::class, 'create'])->name('academy.apply');
+Route::post('/academy/apply', [AcademyController::class, 'store'])->name('academy.store');
+Route::get('/academy/apply/received', [AcademyController::class, 'received'])->name('academy.received');

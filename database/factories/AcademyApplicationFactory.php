@@ -21,7 +21,7 @@ class AcademyApplicationFactory extends Factory
             'course' => 'Test course',
             'graduation_year' => now()->year,
             'motivation' => fake()->paragraph(),
-            'cv_path' => 'cvs/'.fake()->uuid().'.pdf',
+            'cv_path' => fake()->uuid().'.pdf',
         ];
     }
 }

@@ -33,7 +33,7 @@ class AcademyApplication extends Model
     /**
      * EA-2027-0012: numbered from 0001 each year (FR-17).
      * The column is unique, so if two applications arrive at the same moment the second insert fails.
-     * The application form (Phase 4) must catch that and try again.
+     * AcademyController catches that and tries again.
      */
     public static function nextReference(): string
     {
