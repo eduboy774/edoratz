@@ -44,6 +44,43 @@
     .icon {
         stroke-width: 1.8;
     }
+
+    /* Text written in the admin editor (About, Privacy) */
+    .rich-text {
+        @apply text-lg leading-relaxed text-body;
+
+        > * {
+            @apply max-w-3xl;
+        }
+
+        > * + * {
+            @apply mt-4;
+        }
+
+        h2 {
+            @apply mt-10 text-[26px] font-extrabold leading-tight text-navy first:mt-0 lg:text-[32px];
+        }
+
+        h3 {
+            @apply mt-8 text-xl font-bold text-navy;
+        }
+
+        ul {
+            @apply list-disc space-y-2 pl-6;
+        }
+
+        ol {
+            @apply list-decimal space-y-2 pl-6;
+        }
+
+        a {
+            @apply font-semibold text-teal underline underline-offset-4;
+        }
+
+        strong {
+            @apply font-bold text-navy;
+        }
+    }
 }
 
 /* Without JavaScript, menus stay open and the buttons that toggle them are hidden (NF-09) */

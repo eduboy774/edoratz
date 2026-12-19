@@ -24,7 +24,7 @@ Filament has no official translation plugin after version 3, so admin forms need
 
 - [x] 1. Setup: base layout, languages, admin sign-in page
 - [x] 2. Data and seed: hero, share and gallery images use medialibrary collections on Company and Page, so there is no hero_image column
-- [ ] 3. Public pages (replace resources/views/placeholder.blade.php)
-- [ ] 4. Forms
+- [x] 3. Public pages: `*stars*` around words in a page title make them amber
+- [ ] 4. Forms: the two Academy routes still use resources/views/placeholder.blade.php, and the enquiry form goes in components/contact-section.blade.php
 - [ ] 5. Admin panel
 - [ ] 6. Polish and launch

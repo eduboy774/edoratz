@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // The header and footer list the companies on every page; the layout passes them on.
-        View::composer(['components.layout', 'home'], function ($view) {
+        View::composer('components.layout', function ($view) {
             $view->with('companies', Company::visible()->get());
         });
     }

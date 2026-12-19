@@ -22,16 +22,79 @@ return [
 
     'whatsapp' => [
         'greeting' => 'Habari Edora, ',
+        'company' => 'Habari Edora, nawasiliana na :company. ',
         'button' => 'Wasiliana nasi kwa WhatsApp',
     ],
 
     'hero' => [
         'label' => 'Kundi la kampuni · Tanzania',
-        'title' => 'Kundi moja, njia nyingi za',
-        'highlight' => 'kuboresha maisha yako',
-        'text' => 'Edora inaleta pamoja vifaa vya elektroniki, huduma za teknolojia, mafunzo, urembo na makazi chini ya jina moja linaloaminika. Kuanzia chaja iliyo mfukoni mwako hadi mfumo unaoendesha biashara yako.',
         'explore' => 'Tazama kampuni zetu',
         'contact' => 'Wasiliana nasi',
+    ],
+
+    'about' => [
+        'label' => 'Kuhusu Edora',
+        'title' => 'Imejengwa Tanzania, kwa maisha ya kila siku na biashara zinazokua',
+        'text' => 'Edora ilianza na vifaa vya simu Dodoma na inakua kuwa kundi la kampuni. Kila kampuni inahudumia hitaji moja vizuri: vifaa bora, teknolojia ya kuaminika kwa biashara, ujuzi kwa wahitimu vijana, bidhaa za urembo na makazi mazuri.',
+        'more' => 'Zaidi kuhusu Edora',
+        'values' => [
+            'quality' => ['title' => 'Ubora', 'text' => 'Bidhaa halisi na ushauri wa kweli'],
+            'technology' => ['title' => 'Teknolojia', 'text' => 'Zana zinazosaidia biashara kukua'],
+            'opportunity' => ['title' => 'Fursa', 'text' => 'Hatua ya kwanza kwa vijana wenye vipaji'],
+        ],
+        'fit_title' => 'Jinsi kampuni zinavyoshirikiana',
+        'fit_text' => 'Kila kampuni inazisaidia nyingine, hivyo unapata jina moja la kuaminika na timu moja ya kuongea nayo.',
+        'fit' => [
+            'tonics' => 'Vifaa kwa wafanyakazi na wateja',
+            'host' => 'Hosting ya tovuti na mifumo ya Edora, na ya wateja wa Edora Systems',
+            'sms' => 'Matangazo, vikumbusho na tahadhari kwa kila kampuni',
+            'systems' => 'Mifumo inayoendesha kila kampuni',
+            'academy' => 'Wafanyakazi vijana na interns waliofunzwa kwa kila kampuni',
+            'cosmetics' => 'Urembo na utunzaji wa mwili kwa wateja wale wale wa duka',
+            'apartments' => 'Makazi mazuri, na msingi wa ukuaji',
+        ],
+    ],
+
+    'companies' => [
+        'label' => 'Kampuni zetu',
+        'title' => 'Kampuni :number, ahadi moja',
+        'text' => 'Chagua kampuni uone inatoa huduma gani.',
+        'learn_more' => 'Soma zaidi',
+        'about' => 'kuhusu :company',
+        'coming_soon' => 'Inakuja hivi karibuni',
+        'coming_soon_text' => ':company bado haijafunguliwa. Tutumie ujumbe kwa WhatsApp nasi tutakujulisha ikiwa tayari.',
+        'notify' => 'Nijulishe ikifunguliwa',
+        'services' => 'Tunachotoa',
+        'no_services' => 'Bado tunaandaa orodha ya ukurasa huu. Tuulize kwa WhatsApp kilichopo kwa sasa.',
+        'why' => 'Kwa nini uchague :company',
+        'photos' => 'Picha',
+        'faqs' => 'Maswali ya kawaida',
+        'others' => 'Kampuni nyingine za Edora',
+    ],
+
+    'academy' => [
+        'label' => 'Edora Academy',
+        'title' => 'Kutoka mhitimu hadi mtaalamu',
+        'text' => 'Umemaliza chuo lakini bado huna uzoefu? Edora Academy inakupa mafunzo kwa vitendo na mahali halisi pa kufanya kazi na kujifunza, ndani ya kampuni zetu.',
+        'button' => 'Omba au uliza kuhusu nafasi',
+        'steps' => [
+            ['title' => 'Mafunzo kwa vitendo', 'text' => 'Jifunze ujuzi ambao waajiri wanauhitaji, kwa kufanya kazi halisi'],
+            ['title' => 'Internship', 'text' => 'Fanya kazi pamoja na timu zetu za teknolojia, mauzo na huduma'],
+            ['title' => 'Uzoefu wako wa kwanza', 'text' => 'Ondoka na kazi halisi ya kuonyesha kwenye CV yako'],
+        ],
+    ],
+
+    'contact' => [
+        'label' => 'Mawasiliano',
+        'title' => 'Ongea na timu ya Edora',
+        'text' => 'Tuambie unahitaji kampuni gani nasi tutakujibu kwa WhatsApp.',
+        'phone' => 'Piga simu / WhatsApp',
+        'email' => 'Barua pepe',
+        'location' => 'Mahali tulipo',
+        'card_title' => 'Tutumie ujumbe',
+        'card_text' => 'WhatsApp itafunguka na mwanzo wa ujumbe wako. Tuambie unachohitaji kisha utume.',
+        'map' => 'Ramani ya Wajenzi, Dodoma',
+        'open_map' => 'Fungua kwenye Google Maps',
     ],
 
     'footer' => [

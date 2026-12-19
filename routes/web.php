@@ -1,9 +1,15 @@
 <?php
 
-use App\Models\Company;
+use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'home')->name('home');
+Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/companies', [PageController::class, 'companies'])->name('companies.index');
+Route::redirect('/companies/academy', '/academy');
+Route::get('/companies/{company:slug}', [PageController::class, 'company'])->name('companies.show');
+Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::get('/privacy', [PageController::class, 'privacy'])->name('privacy');
 
 Route::get('/language/{locale}', function (string $locale) {
     session(['locale' => $locale]);
@@ -11,16 +17,6 @@ Route::get('/language/{locale}', function (string $locale) {
     return redirect()->back(fallback: route('home'));
 })->whereIn('locale', array_keys(config('edora.locales')))->name('language');
 
-// Placeholders so every menu link works. Phases 3 and 4 replace them with the real pages.
-Route::view('/about', 'placeholder', ['titleKey' => 'site.nav.about'])->name('about');
-Route::view('/companies', 'placeholder', ['titleKey' => 'site.nav.companies'])->name('companies.index');
-Route::redirect('/companies/academy', '/academy');
-Route::get('/companies/{company:slug}', function (Company $company) {
-    abort_unless($company->is_active, 404);
-
-    return view('placeholder', ['title' => $company->name]);
-})->name('companies.show');
+// Placeholders so the menu links work. Phase 4 replaces them with the real pages.
 Route::view('/academy', 'placeholder', ['titleKey' => 'site.nav.academy'])->name('academy');
 Route::view('/academy/apply', 'placeholder', ['titleKey' => 'site.nav.apply'])->name('academy.apply');
-Route::view('/contact', 'placeholder', ['titleKey' => 'site.nav.contact'])->name('contact');
-Route::view('/privacy', 'placeholder', ['titleKey' => 'site.nav.privacy'])->name('privacy');

@@ -24,6 +24,9 @@ return [
         '0683 917 003' => '+255683917003',
     ],
 
+    // Waiting for Edora to confirm the official address (SRS section 12.2).
+    'email' => null,
+
     'address' => 'Wajenzi, Dodoma, Tanzania',
 
     // The first super admin, created by "php artisan db:seed".

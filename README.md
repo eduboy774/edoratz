@@ -18,6 +18,7 @@ php artisan key:generate
 touch database/database.sqlite
 # Fill in ADMIN_EMAIL and ADMIN_PASSWORD in .env, then:
 php artisan migrate --seed
+php artisan storage:link   # makes uploaded photos visible on the site
 npm install
 npm run build
 ```
