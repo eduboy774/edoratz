@@ -17,24 +17,23 @@
             </div>
 
             <ul class="grid grid-cols-3 gap-3 sm:gap-3.5">
-                @foreach (config('edora.companies') as $slug => $company)
-                    <li @class(['col-span-3' => $loop->last])>
-                        <a href="{{ $slug === 'academy' ? route('academy') : route('companies.show', $slug) }}"
+                @foreach ($companies as $company)
+                    {{-- A single tile left over on the last row stretches across it --}}
+                    @php($wide = $loop->last && $loop->iteration % 3 === 1)
+                    @php($highlight = $company->slug === 'academy')
+                    <li @class(['col-span-3' => $wide])>
+                        <a href="{{ $company->url }}"
                            @class([
                                'flex h-full items-center justify-center gap-2 rounded-[20px] border-2 p-3 text-center text-[13px] font-semibold sm:text-sm',
-                               'min-h-24 flex-col' => ! $loop->last,
-                               'border-cyan bg-cyan text-navy hover:border-white' => $slug === 'academy',
-                               'border-navy-light bg-navy-light text-white hover:border-cyan' => $slug !== 'academy',
+                               'min-h-24 flex-col' => ! $wide,
+                               'border-cyan bg-cyan text-navy hover:border-white' => $highlight,
+                               'border-navy-light bg-navy-light text-white hover:border-cyan' => ! $highlight,
                            ])>
-                            <x-dynamic-component :component="$company['icon']"
-                                @class([
-                                    'icon size-8 shrink-0',
-                                    'text-navy' => $slug === 'academy',
-                                    'text-cyan' => in_array($slug, ['tonics', 'sms', 'cosmetics']),
-                                    'text-amber' => in_array($slug, ['host', 'systems', 'apartments']),
-                                ])
+                            <x-dynamic-component :component="$company->icon"
+                                class="icon size-8 shrink-0"
+                                :style="'color: '.($highlight ? '#0B1224' : $company->accent_color)"
                                 aria-hidden="true" />
-                            {{ \Illuminate\Support\Str::after($company['name'], 'Edora ') }}
+                            {{ $company->short_name }}
                         </a>
                     </li>
                 @endforeach

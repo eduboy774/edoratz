@@ -34,16 +34,6 @@ return [
         'contact' => 'Wasiliana nasi',
     ],
 
-    'companies' => [
-        'tonics' => 'Vifaa vya elektroniki, simu na kompyuta',
-        'host' => 'Hosting ya tovuti na programu',
-        'sms' => 'SMS kwa wingi kwa biashara',
-        'systems' => 'Utengenezaji wa programu na mifumo',
-        'academy' => 'Mafunzo na internship',
-        'cosmetics' => 'Urembo na utunzaji wa mwili',
-        'apartments' => 'Nyumba za kupanga',
-    ],
-
     'footer' => [
         'call' => 'Piga simu / WhatsApp',
         'visit' => 'Tutembelee',

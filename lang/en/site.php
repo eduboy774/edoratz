@@ -34,16 +34,6 @@ return [
         'contact' => 'Contact us',
     ],
 
-    'companies' => [
-        'tonics' => 'Electronics, phones and computers',
-        'host' => 'Web and app hosting',
-        'sms' => 'Bulk SMS for businesses',
-        'systems' => 'Software and system development',
-        'academy' => 'Training and internships',
-        'cosmetics' => 'Beauty and personal care',
-        'apartments' => 'Apartments to rent',
-    ],
-
     'footer' => [
         'call' => 'Call / WhatsApp',
         'visit' => 'Visit us',

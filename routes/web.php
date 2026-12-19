@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Company;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
@@ -14,9 +15,11 @@ Route::get('/language/{locale}', function (string $locale) {
 Route::view('/about', 'placeholder', ['titleKey' => 'site.nav.about'])->name('about');
 Route::view('/companies', 'placeholder', ['titleKey' => 'site.nav.companies'])->name('companies.index');
 Route::redirect('/companies/academy', '/academy');
-Route::get('/companies/{slug}', fn (string $slug) => view('placeholder', [
-    'title' => config("edora.companies.{$slug}.name"),
-]))->whereIn('slug', array_keys(config('edora.companies')))->name('companies.show');
+Route::get('/companies/{company:slug}', function (Company $company) {
+    abort_unless($company->is_active, 404);
+
+    return view('placeholder', ['title' => $company->name]);
+})->name('companies.show');
 Route::view('/academy', 'placeholder', ['titleKey' => 'site.nav.academy'])->name('academy');
 Route::view('/academy/apply', 'placeholder', ['titleKey' => 'site.nav.apply'])->name('academy.apply');
 Route::view('/contact', 'placeholder', ['titleKey' => 'site.nav.contact'])->name('contact');
