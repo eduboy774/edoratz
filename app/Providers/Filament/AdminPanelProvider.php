@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Http\Controllers\CvController;
+use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -31,6 +32,8 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->passwordReset()
             ->profile(isSimple: false)
+            // Optional: each person switches it on in their profile (NF-05)
+            ->multiFactorAuthentication(AppAuthentication::make()->recoverable())
             // A screen without a policy is an error, so nothing is ever open to every role by accident
             ->strictAuthorization()
             ->databaseTransactions()

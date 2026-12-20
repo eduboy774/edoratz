@@ -14,7 +14,7 @@ it('seeds the seven companies, their services and the pages in both languages', 
 
     expect(Company::visible()->pluck('slug')->all())
         ->toBe(['tonics', 'host', 'sms', 'systems', 'academy', 'cosmetics', 'apartments'])
-        ->and(Page::pluck('key')->sort()->values()->all())->toBe(['about', 'home', 'privacy']);
+        ->and(Page::pluck('key')->sort()->values()->all())->toBe(['about', 'companies', 'contact', 'home', 'privacy']);
 
     Company::with('services')->get()->each(function (Company $company) {
         expect($company->services)->not->toBeEmpty();

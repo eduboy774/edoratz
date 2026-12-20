@@ -1,4 +1,4 @@
-<x-layout :title="$page->meta_title" :description="$page->meta_description">
+<x-layout :title="$page->meta_title" :description="$page->meta_description" :owner="$page">
     <section class="bg-navy px-4 pb-20 pt-12 sm:px-6 lg:pb-24 lg:pt-16">
         <div class="mx-auto grid max-w-site items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
             <div>

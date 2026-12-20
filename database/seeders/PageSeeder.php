@@ -102,6 +102,13 @@ class PageSeeder extends Seeder
                         HTML,
                 ],
             ],
+            // Only the search engine text and share image of these two are edited here (FR-20)
+            'companies' => [
+                'title' => ['en' => 'Our companies', 'sw' => 'Kampuni zetu'],
+            ],
+            'contact' => [
+                'title' => ['en' => 'Contact', 'sw' => 'Mawasiliano'],
+            ],
         ];
     }
 }

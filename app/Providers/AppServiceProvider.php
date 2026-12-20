@@ -9,6 +9,7 @@ use App\Models\Service;
 use App\Policies\ActivityPolicy;
 use App\Policies\ContentPolicy;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Spatie\Activitylog\Models\Activity;
@@ -29,6 +30,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Links are HTTPS even when the host's proxy talks plain HTTP to PHP (NF-05)
+        URL::forceHttps(str_starts_with((string) config('app.url'), 'https://'));
+
         // Models whose policy Laravel cannot find by name
         foreach ([Service::class, CompanyPoint::class, Faq::class, Media::class] as $content) {
             Gate::policy($content, ContentPolicy::class);

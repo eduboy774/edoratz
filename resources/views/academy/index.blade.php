@@ -1,6 +1,6 @@
 @php($canApply = $programs->contains('is_open', true))
 
-<x-layout :title="$company?->meta_title ?: __('site.academy.label')" :description="$company?->meta_description ?: __('site.academy.text')">
+<x-layout :title="$company?->meta_title ?: __('site.academy.label')" :description="$company?->meta_description ?: __('site.academy.text')" :owner="$company">
     <x-page-hero :title="__('site.academy.title')" :text="__('site.academy.text')">
         <div class="mt-8 flex flex-wrap gap-3">
             @if ($canApply)

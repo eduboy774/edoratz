@@ -3,6 +3,13 @@
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 
+// How the daily backup reads MySQL. Shared hosts do not give the right needed for tablespaces.
+$dump = [
+    'dump_binary_path' => env('DB_DUMP_PATH', ''),
+    'use_single_transaction' => null,
+    'add_extra_option' => '--no-tablespaces',
+];
+
 return [
 
     /*
@@ -46,6 +53,7 @@ return [
 
         'mysql' => [
             'driver' => 'mysql',
+            'dump' => $dump,
             'url' => env('DB_URL'),
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '3306'),
@@ -66,6 +74,7 @@ return [
 
         'mariadb' => [
             'driver' => 'mariadb',
+            'dump' => $dump,
             'url' => env('DB_URL'),
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '3306'),

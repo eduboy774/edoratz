@@ -29,13 +29,14 @@ class PageController extends Controller
     public function contact(): View
     {
         return view('contact', [
+            'page' => $this->page('contact'),
             'faqs' => Faq::whereNull('company_id')->orderBy('sort_order')->orderBy('id')->get(),
         ]);
     }
 
     public function companies(): View
     {
-        return view('companies.index', ['companies' => $this->visibleCompanies()]);
+        return view('companies.index', ['page' => $this->page('companies'), 'companies' => $this->visibleCompanies()]);
     }
 
     public function company(Company $company): View

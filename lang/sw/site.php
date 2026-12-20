@@ -182,6 +182,17 @@ return [
         'open_map' => 'Fungua kwenye Google Maps',
     ],
 
+    'privacy' => [
+        'statistics' => 'Takwimu za wageni',
+        'google' => 'Tunatumia Google Analytics kuhesabu wanaotembelea tovuti na kuona kurasa zinazosomwa. Huhifadhi vidakuzi (cookies) kwenye kivinjari chako.',
+        'plausible' => 'Tunatumia Plausible kuhesabu wanaotembelea tovuti. Haitumii vidakuzi (cookies) wala haikusanyi taarifa binafsi.',
+    ],
+
+    'not_found' => [
+        'title' => 'Hatukuupata ukurasa huu',
+        'text' => 'Huenda kiungo ni cha zamani au kimeandikwa vibaya. Chagua kampuni hapa chini au rudi mwanzo.',
+    ],
+
     'footer' => [
         'call' => 'Piga simu / WhatsApp',
         'visit' => 'Tutembelee',
