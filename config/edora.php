@@ -1,10 +1,10 @@
 <?php
 
 /*
-| Group details used by the header, footer and WhatsApp links.
+| Fixed lists and first-run values.
 |
-| Companies are in the database. Phase 6 moves the contact details
-| to the admin settings screen (FR-19).
+| Companies are in the database. Phone numbers, address and social links
+| are on the admin Settings screen (App\Settings\SiteSettings).
 */
 
 return [
@@ -14,20 +14,6 @@ return [
         'en' => 'English',
         'sw' => 'Kiswahili',
     ],
-
-    // International format, digits only, as wa.me expects.
-    'whatsapp' => '255766577780',
-
-    // Display format => tel: link
-    'phones' => [
-        '0766 577 780' => '+255766577780',
-        '0683 917 003' => '+255683917003',
-    ],
-
-    // Waiting for Edora to confirm the official address (SRS section 12.2).
-    'email' => null,
-
-    'address' => 'Wajenzi, Dodoma, Tanzania',
 
     // Choices in the Academy application form: 26 mainland regions, then the 5 in Zanzibar.
     'regions' => [

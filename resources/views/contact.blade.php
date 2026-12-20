@@ -1,4 +1,5 @@
-@php($place = urlencode(config('edora.address')))
+@inject('settings', 'App\Settings\SiteSettings')
+@php($place = urlencode($settings->address))
 
 <x-layout :title="__('site.nav.contact')" :description="__('site.contact.text')">
     <h1 class="sr-only">{{ __('site.nav.contact') }}</h1>
@@ -12,7 +13,7 @@
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
                     class="h-80 w-full rounded-card border border-line bg-white lg:h-[420px]"></iframe>
-            <a href="https://www.google.com/maps/search/?api=1&query={{ $place }}" target="_blank" rel="noopener"
+            <a href="{{ $settings->map_url ?: "https://www.google.com/maps/search/?api=1&query={$place}" }}" target="_blank" rel="noopener"
                class="mt-3 inline-flex min-h-11 items-center gap-2 font-bold underline underline-offset-4 hover:text-teal">
                 {{ __('site.contact.open_map') }} <x-lucide-arrow-right class="icon size-5" aria-hidden="true" />
             </a>

@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Http\Controllers\CvController;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -16,6 +17,7 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Route;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class AdminPanelProvider extends PanelProvider
@@ -27,6 +29,15 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->passwordReset()
+            ->profile(isSimple: false)
+            // A screen without a policy is an error, so nothing is ever open to every role by accident
+            ->strictAuthorization()
+            ->databaseTransactions()
+            ->navigationGroups(['Academy', 'Website', 'Administration'])
+            ->authenticatedRoutes(function () {
+                Route::get('/applications/{application}/cv', CvController::class)->name('cv');
+            })
             ->brandName('Edora Group')
             ->favicon(asset('favicon.svg'))
             ->colors([

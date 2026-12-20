@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsStaffChanges;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,7 +12,7 @@ use Spatie\Translatable\HasTranslations;
 #[Fillable(['company_id', 'title', 'description', 'sort_order', 'is_active'])]
 class Service extends Model
 {
-    use HasFactory, HasTranslations;
+    use HasFactory, HasTranslations, LogsStaffChanges;
 
     public array $translatable = ['title', 'description'];
 
