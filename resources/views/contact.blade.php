@@ -1,7 +1,7 @@
 @inject('settings', 'App\Settings\SiteSettings')
 @php($place = urlencode($settings->address))
 
-<x-layout :title="__('site.nav.contact')" :description="__('site.contact.text')">
+<x-layout :title="$page->meta_title ?: $page->title" :description="$page->meta_description ?: __('site.contact.text')" :owner="$page">
     <h1 class="sr-only">{{ __('site.nav.contact') }}</h1>
 
     <x-contact-section />

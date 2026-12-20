@@ -28,4 +28,4 @@ Filament has no official translation plugin after version 3, so admin forms need
 - [x] 3. Public pages: `*stars*` around words in a page title make them amber
 - [x] 4. Forms: spam protection is shared in app/Http/Requests/PublicFormRequest.php. CVs are on the private `cvs` disk (storage/app/cvs): the admin download (phase 5) and the backups (phase 6) must use it
 - [x] 5. Admin panel: every screen needs a policy (strict authorization), translated fields use app/Filament/Support/Translated.php, and the staff change log never holds visitors' personal details
-- [ ] 6. Polish and launch
+- [x] 6. Polish and launch: titles, share images and schema.org are in resources/views/components/seo.blade.php. A page passes its model as `owner` to x-layout. Statistics load only in production

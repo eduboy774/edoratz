@@ -20,6 +20,8 @@ class Enquiry extends Model
 {
     use HasFactory, LogsFollowUp;
 
+    public const KEEP_MONTHS = 24;
+
     protected $attributes = ['status' => 'new'];
 
     /** Company managers get only the enquiries of their own companies. */
@@ -29,6 +31,13 @@ class Enquiry extends Model
         if (! $user->hasRole(Role::SuperAdmin)) {
             $query->whereIn('company_id', $user->hasRole(Role::CompanyManager) ? $user->companies()->pluck('companies.id') : []);
         }
+    }
+
+    /** Old enough to delete, as the privacy policy says (NF-06). */
+    #[Scope]
+    protected function expired(Builder $query): void
+    {
+        $query->where('created_at', '<', now()->subMonths(self::KEEP_MONTHS));
     }
 
     protected function casts(): array

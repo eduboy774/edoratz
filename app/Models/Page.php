@@ -32,6 +32,20 @@ class Page extends Model implements HasMedia
     {
         $this->addMediaConversion('web')->fit(Fit::Max, 1200, 1200)->format('webp')->nonQueued();
         $this->addMediaConversion('thumb')->fit(Fit::Crop, 600, 450)->format('webp')->nonQueued();
+        // JPG, because not every chat app shows WebP in link previews
+        $this->addMediaConversion('share')->fit(Fit::Crop, 1200, 630)->format('jpg')->performOnCollections('share')->nonQueued();
+    }
+
+    /** The page keys are also the route names. */
+    protected function url(): Attribute
+    {
+        return Attribute::get(fn () => route($this->key === 'companies' ? 'companies.index' : $this->key));
+    }
+
+    /** The companies list and the contact page are built from other data and have no text of their own. */
+    public function hasOwnText(): bool
+    {
+        return ! in_array($this->key, ['companies', 'contact'], true);
     }
 
     /** "About" for the page with the key "about". */

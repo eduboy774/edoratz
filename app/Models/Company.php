@@ -50,6 +50,8 @@ class Company extends Model implements HasMedia
     {
         $this->addMediaConversion('web')->fit(Fit::Max, 1200, 1200)->format('webp')->nonQueued();
         $this->addMediaConversion('thumb')->fit(Fit::Crop, 600, 450)->format('webp')->nonQueued();
+        // JPG, because not every chat app shows WebP in link previews
+        $this->addMediaConversion('share')->fit(Fit::Crop, 1200, 630)->format('jpg')->performOnCollections('share', 'hero')->nonQueued();
     }
 
     /** Companies visitors can see, in the order set by the admin. */

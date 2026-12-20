@@ -80,7 +80,9 @@ class ManageSettings extends Page
             ]),
             Section::make('Visitor statistics')->schema([
                 TextInput::make('analytics_id')->label('Google Analytics or Plausible ID')->maxLength(100)
-                    ->regex('/^[A-Za-z0-9.\-]+$/')->helperText('Saved now, switched on in the launch phase.'),
+                    ->regex('/^(G-[A-Z0-9]+|([a-z0-9-]+\.)+[a-z]{2,})$/')
+                    ->validationMessages(['regex' => 'Enter a Google Analytics ID such as G-XXXXXXXXXX, or the domain you added to Plausible.'])
+                    ->helperText('Google Analytics: the ID that starts with G-. Plausible: the domain, for example edoratz.com. Counts visits on the live website only.'),
             ]),
         ]);
     }

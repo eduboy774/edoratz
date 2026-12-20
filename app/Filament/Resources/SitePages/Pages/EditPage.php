@@ -18,9 +18,8 @@ class EditPage extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            // The page keys are also the route names
             Action::make('view')->label('View on the website')->icon('lucide-external-link')->color('gray')
-                ->url(fn () => route($this->getRecord()->key), shouldOpenInNewTab: true),
+                ->url(fn () => $this->getRecord()->url, shouldOpenInNewTab: true),
         ];
     }
 }

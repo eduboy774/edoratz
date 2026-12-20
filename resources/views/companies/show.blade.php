@@ -2,7 +2,7 @@
     $hero = $company->getFirstMedia('hero');
 @endphp
 
-<x-layout :title="$company->meta_title ?: $company->name" :description="$company->meta_description ?: $company->short_description">
+<x-layout :title="$company->meta_title ?: $company->name" :description="$company->meta_description ?: $company->short_description" :owner="$company">
     <section class="bg-navy px-4 pb-16 pt-10 sm:px-6 lg:pb-20 lg:pt-14">
         <div @class(['mx-auto grid max-w-site items-center gap-12', 'lg:grid-cols-2' => $hero])>
             <div>
@@ -18,7 +18,7 @@
                 @endunless
             </div>
             @if ($hero)
-                <img src="{{ $hero->getUrl('web') }}" alt="{{ $hero->getCustomProperty('alt') ?: $company->name }}" class="aspect-[4/3] w-full rounded-card object-cover">
+                <img src="{{ $hero->getUrl('web') }}" alt="{{ $hero->getCustomProperty('alt') ?: $company->name }}" width="1200" height="900" fetchpriority="high" class="aspect-[4/3] w-full rounded-card object-cover">
             @endif
         </div>
     </section>

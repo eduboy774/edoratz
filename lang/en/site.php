@@ -182,6 +182,17 @@ return [
         'open_map' => 'Open in Google Maps',
     ],
 
+    'privacy' => [
+        'statistics' => 'Visitor statistics',
+        'google' => 'We use Google Analytics to count visits and see which pages people read. It stores cookies in your browser.',
+        'plausible' => 'We use Plausible to count visits. It does not use cookies and does not collect personal details.',
+    ],
+
+    'not_found' => [
+        'title' => 'We could not find this page',
+        'text' => 'The link may be old or mistyped. Choose a company below or go back to the home page.',
+    ],
+
     'footer' => [
         'call' => 'Call / WhatsApp',
         'visit' => 'Visit us',

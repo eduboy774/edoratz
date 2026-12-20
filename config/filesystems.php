@@ -46,6 +46,13 @@ return [
             'report' => true,
         ],
 
+        // Daily backups (config/backup.php). Private, because they hold visitors' details.
+        'backups' => [
+            'driver' => 'local',
+            'root' => storage_path('app/backups'),
+            'throw' => true,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
