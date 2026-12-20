@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsStaffChanges;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -23,7 +24,7 @@ use Spatie\Translatable\HasTranslations;
 ])]
 class Company extends Model implements HasMedia
 {
-    use HasFactory, HasTranslations, InteractsWithMedia;
+    use HasFactory, HasTranslations, InteractsWithMedia, LogsStaffChanges;
 
     public array $translatable = [
         'tagline', 'short_description', 'description', 'cta_label', 'meta_title', 'meta_description',

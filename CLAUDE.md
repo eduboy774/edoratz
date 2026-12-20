@@ -17,6 +17,7 @@ Filament has no official translation plugin after version 3, so admin forms need
 - All visitor-facing text through translation files or translatable fields (en, sw).
 - Never invent prices, statistics or package details; use [TBC] placeholders.
 - WhatsApp default number 255766577780. Build links with App\Support\WhatsApp.
+- Contact details are in App\Settings\SiteSettings, edited at /admin/settings. Do not use `@var array<...>` docblocks there: the settings package reads them as casts and fails.
 - Write Pest tests for every form and every admin permission.
 - Run `php artisan test` and `npm run build` before saying a phase is done.
 
@@ -26,5 +27,5 @@ Filament has no official translation plugin after version 3, so admin forms need
 - [x] 2. Data and seed: hero, share and gallery images use medialibrary collections on Company and Page, so there is no hero_image column
 - [x] 3. Public pages: `*stars*` around words in a page title make them amber
 - [x] 4. Forms: spam protection is shared in app/Http/Requests/PublicFormRequest.php. CVs are on the private `cvs` disk (storage/app/cvs): the admin download (phase 5) and the backups (phase 6) must use it
-- [ ] 5. Admin panel
+- [x] 5. Admin panel: every screen needs a policy (strict authorization), translated fields use app/Filament/Support/Translated.php, and the staff change log never holds visitors' personal details
 - [ ] 6. Polish and launch

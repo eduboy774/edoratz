@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title ? $title.' | ' : '' }}Edora Group</title>
-    <meta name="description" content="{{ $description ?? __('site.description') }}">
+    <meta name="description" content="{{ $description ?: app(\App\Settings\SiteSettings::class)->text('seo_description') }}">
     <meta name="theme-color" content="#0B1224">
     @if ($noindex)
         <meta name="robots" content="noindex">

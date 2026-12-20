@@ -3,10 +3,13 @@
 namespace App\Models;
 
 use App\Enums\ApplicationStatus;
+use App\Models\Concerns\LogsFollowUp;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
     'program_id', 'full_name', 'phone', 'email', 'gender', 'region', 'institution', 'course', 'graduation_year',
@@ -14,7 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 ])]
 class AcademyApplication extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsFollowUp;
 
     protected $attributes = ['status' => 'received'];
 
@@ -27,6 +30,11 @@ class AcademyApplication extends Model
     {
         static::creating(function (self $application) {
             $application->reference ??= static::nextReference();
+        });
+
+        // The CV goes with the application, but only once the deletion is certain
+        static::deleted(function (self $application) {
+            DB::afterCommit(fn () => Storage::disk('cvs')->delete($application->cv_path));
         });
     }
 

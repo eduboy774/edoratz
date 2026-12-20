@@ -3,8 +3,16 @@
 namespace App\Providers;
 
 use App\Models\Company;
+use App\Models\CompanyPoint;
+use App\Models\Faq;
+use App\Models\Service;
+use App\Policies\ActivityPolicy;
+use App\Policies\ContentPolicy;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Spatie\Activitylog\Models\Activity;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,6 +29,21 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Models whose policy Laravel cannot find by name
+        foreach ([Service::class, CompanyPoint::class, Faq::class, Media::class] as $content) {
+            Gate::policy($content, ContentPolicy::class);
+        }
+        Gate::policy(Activity::class, ActivityPolicy::class);
+
+        // Photo changes in the activity log (AD-11)
+        foreach (['created', 'deleted'] as $event) {
+            Media::{$event}(function (Media $media) use ($event) {
+                if (auth()->check() && $media->model) {
+                    activity()->performedOn($media->model)->event($event)->log("photo {$event}: {$media->file_name}");
+                }
+            });
+        }
+
         // The header and footer list the companies on every page; the layout passes them on.
         View::composer('components.layout', function ($view) {
             $view->with('companies', Company::visible()->get());

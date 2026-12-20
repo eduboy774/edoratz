@@ -40,6 +40,19 @@ With `MAIL_MAILER=log` they are written to `storage/logs/laravel.log` instead of
 The admin panel is at `/admin`. `php artisan db:seed` creates the first super admin from the `ADMIN_` values in
 `.env`. Running it again only adds missing content; it never overwrites edits or an existing password.
 
+## Staff
+
+A super admin invites people under **Staff**. They get an email with a link, valid for 24 hours, to choose a password.
+
+| Role | Can do |
+| --- | --- |
+| Super admin | Everything, including staff, settings and the activity log |
+| Editor | Companies, services, pages, questions, photos and Academy programs |
+| Company manager | Enquiries of their own companies only |
+| Academy officer | Academy applications only, with their CVs |
+
+On the server, cron must run `php artisan schedule:run` every minute: it sends the queued emails and clears old activity.
+
 ## Test
 
 ```bash
@@ -50,9 +63,10 @@ php artisan test
 
 | What | Where |
 | --- | --- |
-| Phone numbers, WhatsApp number, address | `config/edora.php` |
+| Phone numbers, WhatsApp number, address, social links | Admin panel, **Settings** |
 | Starting companies, services and page text | `database/seeders/` |
 | English and Kiswahili text | `lang/en/site.php`, `lang/sw/site.php` |
 | Header, footer, logo, WhatsApp button | `resources/views/components/site/` |
 | Brand colours and font | `resources/css/app.css` |
-| Admin panel | `app/Providers/Filament/AdminPanelProvider.php` |
+| Admin panel | `app/Filament/`, `app/Providers/Filament/AdminPanelProvider.php` |
+| Who may do what | `app/Policies/` |
