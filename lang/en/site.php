@@ -1,0 +1,201 @@
+<?php
+
+return [
+
+    'description' => 'Edora Group is a Tanzanian group of companies: electronics, hosting, bulk SMS, software, training, beauty and apartments.',
+
+    'nav' => [
+        'skip' => 'Skip to content',
+        'main' => 'Main menu',
+        'home' => 'Back to home',
+        'about' => 'About',
+        'companies' => 'Companies',
+        'all_companies' => 'All companies',
+        'show_companies' => 'Show companies',
+        'academy' => 'Academy',
+        'apply' => 'Apply to Edora Academy',
+        'contact' => 'Contact',
+        'privacy' => 'Privacy policy',
+        'talk_to_us' => 'Talk to us',
+        'menu' => 'Menu',
+        'language' => 'Language',
+    ],
+
+    'whatsapp' => [
+        'greeting' => 'Hello Edora, ',
+        'company' => 'Hello Edora, I am contacting :company. ',
+        'enquiry' => 'Hello Edora, I am :name. I am asking about :about.',
+        'button' => 'Chat with us on WhatsApp',
+    ],
+
+    'hero' => [
+        'label' => 'Group of companies · Tanzania',
+        'explore' => 'Explore our companies',
+        'contact' => 'Contact us',
+    ],
+
+    'about' => [
+        'label' => 'About Edora',
+        'title' => 'Built in Tanzania, for everyday life and growing businesses',
+        'text' => 'Edora started with phone accessories in Dodoma and is growing into a group of companies. Each company serves one need well: quality devices and accessories, reliable technology for businesses, skills for young graduates, beauty products and comfortable places to stay.',
+        'more' => 'More about Edora',
+        'values' => [
+            'quality' => ['title' => 'Quality', 'text' => 'Genuine products and honest advice'],
+            'technology' => ['title' => 'Technology', 'text' => 'Tools that help businesses grow'],
+            'opportunity' => ['title' => 'Opportunity', 'text' => 'A first step for young talent'],
+        ],
+        'fit_title' => 'How the companies fit together',
+        'fit_text' => 'Each company gives something to the others, so you get one trusted name and one team to talk to.',
+        'fit' => [
+            'tonics' => 'Devices and accessories for staff and customers',
+            'host' => 'Hosting for Edora’s own sites and systems, and for the clients Edora Systems builds for',
+            'sms' => 'Promotions, reminders and alerts for every company',
+            'systems' => 'The software every company runs on',
+            'academy' => 'Trained young staff and interns for every company',
+            'cosmetics' => 'Beauty and personal care for the same shop customers',
+            'apartments' => 'Comfortable places to stay, and a base for growth',
+        ],
+    ],
+
+    'companies' => [
+        'label' => 'Our companies',
+        'title' => '{1} :Number company, one promise|[2,*] :Number companies, one promise',
+        'text' => 'Choose a company to see what it offers.',
+        'learn_more' => 'Learn more',
+        'about' => 'about :company',
+        'coming_soon' => 'Coming soon',
+        'coming_soon_text' => ':company is not open yet. Leave your name and phone number and we will tell you when it is ready.',
+        'notify' => 'Tell me when it opens',
+        'services' => 'What we offer',
+        'no_services' => 'We are still preparing the list for this page. Ask us on WhatsApp what is available now.',
+        'why' => 'Why choose :company',
+        'photos' => 'Photos',
+        'faqs' => 'Common questions',
+        'others' => 'Other Edora companies',
+    ],
+
+    'academy' => [
+        'label' => 'Edora Academy',
+        'title' => 'From graduate to professional',
+        'text' => 'Finished college but no experience yet? Edora Academy gives you hands-on training and a real place to work and learn, inside our own companies.',
+        'button' => 'Apply or ask about intake',
+        'steps' => [
+            ['title' => 'Practical training', 'text' => 'Learn skills employers ask for, by doing real work'],
+            ['title' => 'Internships', 'text' => 'Work alongside our teams in tech, sales and services'],
+            ['title' => 'Your first experience', 'text' => 'Leave with real work to show on your CV'],
+        ],
+        'apply' => 'Apply now',
+        'ask' => 'Ask a question',
+        'who_title' => 'Who it is for',
+        'who' => [
+            'You have finished college or university',
+            'You have little or no work experience yet',
+            'You want to learn by doing real work',
+        ],
+        'programs' => 'Programs',
+        'no_programs' => 'We are still preparing the list of programs. Send us a message below and we will tell you about the next intake.',
+        'open' => 'Open',
+        'closed' => 'Closed',
+        'track' => 'Track',
+        'duration' => 'Duration',
+        'mode' => 'How you learn',
+        'intake' => 'Intake date',
+        'modes' => ['onsite' => 'In person', 'online' => 'Online', 'hybrid' => 'In person and online'],
+        'how_title' => 'How it works',
+        'how' => [
+            ['title' => 'Apply', 'text' => 'Choose an open program, fill in the form and add your CV'],
+            ['title' => 'We contact you', 'text' => 'Our team reads your application and invites selected applicants to an interview'],
+            ['title' => 'Start learning', 'text' => 'If you are accepted, you train by doing real work inside the Edora companies'],
+        ],
+    ],
+
+    'apply' => [
+        'text' => 'Fill in the form and attach your CV as a PDF. You get a reference number when you finish.',
+        'program' => 'Program',
+        'full_name' => 'Full name',
+        'gender' => 'Gender',
+        'gender_none' => 'Prefer not to say',
+        'genders' => ['female' => 'Female', 'male' => 'Male'],
+        'region' => 'Region',
+        'institution' => 'College or university',
+        'course' => 'Course studied',
+        'graduation_year' => 'Graduation year',
+        'motivation' => 'Why do you want to join?',
+        'motivation_hint' => 'A few sentences are enough.',
+        'cv' => 'Your CV',
+        'cv_hint' => 'PDF only, 5 MB at most.',
+        'cv_again' => 'Please choose your CV again. PDF only, 5 MB at most.',
+        'cv_invalid' => 'The CV must be a PDF of 5 MB or less.',
+        'too_large' => 'The file is too large',
+        'program_closed' => 'This program is closed. Please choose another one.',
+        'send' => 'Send application',
+        'none_title' => 'No program is open right now',
+        'none_text' => 'Send us a message and we will tell you about the next intake.',
+    ],
+
+    'received' => [
+        'title' => 'We have received your application',
+        'text' => 'Thank you, :name. You applied for: :program.',
+        'reference' => 'Your reference number',
+        'keep' => 'Write this number down or take a screenshot. Use it when you ask us about your application.',
+    ],
+
+    'form' => [
+        'name' => 'Your name',
+        'phone' => 'Phone number',
+        'email' => 'Email',
+        'company' => 'Company',
+        'service' => 'Service',
+        'message' => 'Message',
+        'optional' => 'optional',
+        'choose' => 'Choose',
+        'any_service' => 'Any service',
+        'send' => 'Send message',
+        'sending' => 'Sending…',
+        'privacy' => 'We use your details only to answer you.',
+        'leave_empty' => 'Leave this field empty',
+        'check' => 'Please check the marked fields and send again.',
+        'phone_invalid' => 'Enter a Tanzanian mobile number, for example 0766 577 780.',
+        'service_mismatch' => 'This service belongs to another company. Please choose again.',
+        'blocked' => 'We could not send this. Please message us on WhatsApp instead.',
+        'too_many' => 'Too many messages were sent from your connection in the last hour. Please message us on WhatsApp or try again later.',
+        'expired' => 'The page was open for a long time. Please check your details and send again.',
+        'notify_message' => 'Please tell me when :company opens.',
+    ],
+
+    'thanks' => [
+        'title' => 'Thank you, we have your message',
+        'text' => ':name, your message about :company is saved. Continue on WhatsApp to talk to us now.',
+        'notify' => ':name, we will tell you when :company opens. You can also continue on WhatsApp.',
+        'whatsapp' => 'Continue on WhatsApp',
+    ],
+
+    'contact' => [
+        'label' => 'Contact',
+        'title' => 'Talk to the Edora team',
+        'text' => 'Tell us which company you need and we reply on WhatsApp.',
+        'phone' => 'Call / WhatsApp',
+        'email' => 'Email',
+        'location' => 'Location',
+        'card_title' => 'Send us a message',
+        'map' => 'Map showing Wajenzi, Dodoma',
+        'open_map' => 'Open in Google Maps',
+    ],
+
+    'privacy' => [
+        'statistics' => 'Visitor statistics',
+        'google' => 'We use Google Analytics to count visits and see which pages people read. It stores cookies in your browser.',
+        'plausible' => 'We use Plausible to count visits. It does not use cookies and does not collect personal details.',
+    ],
+
+    'not_found' => [
+        'title' => 'We could not find this page',
+        'text' => 'The link may be old or mistyped. Choose a company below or go back to the home page.',
+    ],
+
+    'footer' => [
+        'call' => 'Call / WhatsApp',
+        'visit' => 'Visit us',
+    ],
+
+];

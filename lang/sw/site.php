@@ -1,0 +1,201 @@
+<?php
+
+return [
+
+    'description' => 'Edora Group ni kundi la kampuni za Kitanzania: vifaa vya elektroniki, hosting, SMS kwa wingi, mifumo, mafunzo, urembo na nyumba za kupanga.',
+
+    'nav' => [
+        'skip' => 'Ruka hadi kwenye maudhui',
+        'main' => 'Menyu kuu',
+        'home' => 'Rudi mwanzo',
+        'about' => 'Kuhusu sisi',
+        'companies' => 'Kampuni',
+        'all_companies' => 'Kampuni zote',
+        'show_companies' => 'Onyesha kampuni',
+        'academy' => 'Academy',
+        'apply' => 'Omba kujiunga na Edora Academy',
+        'contact' => 'Mawasiliano',
+        'privacy' => 'Sera ya faragha',
+        'talk_to_us' => 'Ongea nasi',
+        'menu' => 'Menyu',
+        'language' => 'Lugha',
+    ],
+
+    'whatsapp' => [
+        'greeting' => 'Habari Edora, ',
+        'company' => 'Habari Edora, nawasiliana na :company. ',
+        'enquiry' => 'Habari Edora, mimi ni :name. Naulizia kuhusu :about.',
+        'button' => 'Wasiliana nasi kwa WhatsApp',
+    ],
+
+    'hero' => [
+        'label' => 'Kundi la kampuni · Tanzania',
+        'explore' => 'Tazama kampuni zetu',
+        'contact' => 'Wasiliana nasi',
+    ],
+
+    'about' => [
+        'label' => 'Kuhusu Edora',
+        'title' => 'Imejengwa Tanzania, kwa maisha ya kila siku na biashara zinazokua',
+        'text' => 'Edora ilianza na vifaa vya simu Dodoma na inakua kuwa kundi la kampuni. Kila kampuni inahudumia hitaji moja vizuri: vifaa bora, teknolojia ya kuaminika kwa biashara, ujuzi kwa wahitimu vijana, bidhaa za urembo na makazi mazuri.',
+        'more' => 'Zaidi kuhusu Edora',
+        'values' => [
+            'quality' => ['title' => 'Ubora', 'text' => 'Bidhaa halisi na ushauri wa kweli'],
+            'technology' => ['title' => 'Teknolojia', 'text' => 'Zana zinazosaidia biashara kukua'],
+            'opportunity' => ['title' => 'Fursa', 'text' => 'Hatua ya kwanza kwa vijana wenye vipaji'],
+        ],
+        'fit_title' => 'Jinsi kampuni zinavyoshirikiana',
+        'fit_text' => 'Kila kampuni inazisaidia nyingine, hivyo unapata jina moja la kuaminika na timu moja ya kuongea nayo.',
+        'fit' => [
+            'tonics' => 'Vifaa kwa wafanyakazi na wateja',
+            'host' => 'Hosting ya tovuti na mifumo ya Edora, na ya wateja wa Edora Systems',
+            'sms' => 'Matangazo, vikumbusho na tahadhari kwa kila kampuni',
+            'systems' => 'Mifumo inayoendesha kila kampuni',
+            'academy' => 'Wafanyakazi vijana na interns waliofunzwa kwa kila kampuni',
+            'cosmetics' => 'Urembo na utunzaji wa mwili kwa wateja wale wale wa duka',
+            'apartments' => 'Makazi mazuri, na msingi wa ukuaji',
+        ],
+    ],
+
+    'companies' => [
+        'label' => 'Kampuni zetu',
+        'title' => 'Kampuni :number, ahadi moja',
+        'text' => 'Chagua kampuni uone inatoa huduma gani.',
+        'learn_more' => 'Soma zaidi',
+        'about' => 'kuhusu :company',
+        'coming_soon' => 'Inakuja hivi karibuni',
+        'coming_soon_text' => ':company bado haijafunguliwa. Acha jina na namba yako ya simu nasi tutakujulisha ikiwa tayari.',
+        'notify' => 'Nijulishe ikifunguliwa',
+        'services' => 'Tunachotoa',
+        'no_services' => 'Bado tunaandaa orodha ya ukurasa huu. Tuulize kwa WhatsApp kilichopo kwa sasa.',
+        'why' => 'Kwa nini uchague :company',
+        'photos' => 'Picha',
+        'faqs' => 'Maswali ya kawaida',
+        'others' => 'Kampuni nyingine za Edora',
+    ],
+
+    'academy' => [
+        'label' => 'Edora Academy',
+        'title' => 'Kutoka mhitimu hadi mtaalamu',
+        'text' => 'Umemaliza chuo lakini bado huna uzoefu? Edora Academy inakupa mafunzo kwa vitendo na mahali halisi pa kufanya kazi na kujifunza, ndani ya kampuni zetu.',
+        'button' => 'Omba au uliza kuhusu nafasi',
+        'steps' => [
+            ['title' => 'Mafunzo kwa vitendo', 'text' => 'Jifunze ujuzi ambao waajiri wanauhitaji, kwa kufanya kazi halisi'],
+            ['title' => 'Internship', 'text' => 'Fanya kazi pamoja na timu zetu za teknolojia, mauzo na huduma'],
+            ['title' => 'Uzoefu wako wa kwanza', 'text' => 'Ondoka na kazi halisi ya kuonyesha kwenye CV yako'],
+        ],
+        'apply' => 'Omba sasa',
+        'ask' => 'Uliza swali',
+        'who_title' => 'Ni kwa ajili ya nani',
+        'who' => [
+            'Umemaliza chuo au chuo kikuu',
+            'Una uzoefu mdogo wa kazi au huna kabisa',
+            'Unataka kujifunza kwa kufanya kazi halisi',
+        ],
+        'programs' => 'Programu',
+        'no_programs' => 'Bado tunaandaa orodha ya programu. Tutumie ujumbe hapa chini nasi tutakujulisha kuhusu nafasi zijazo.',
+        'open' => 'Imefunguliwa',
+        'closed' => 'Imefungwa',
+        'track' => 'Fani',
+        'duration' => 'Muda',
+        'mode' => 'Namna ya kujifunza',
+        'intake' => 'Tarehe ya kuanza',
+        'modes' => ['onsite' => 'Ana kwa ana', 'online' => 'Mtandaoni', 'hybrid' => 'Ana kwa ana na mtandaoni'],
+        'how_title' => 'Jinsi inavyofanya kazi',
+        'how' => [
+            ['title' => 'Omba', 'text' => 'Chagua programu iliyofunguliwa, jaza fomu na uweke CV yako'],
+            ['title' => 'Tunawasiliana nawe', 'text' => 'Timu yetu inasoma maombi yako na kuwaita waliochaguliwa kwenye usaili'],
+            ['title' => 'Anza kujifunza', 'text' => 'Ukikubaliwa, unajifunza kwa kufanya kazi halisi ndani ya kampuni za Edora'],
+        ],
+    ],
+
+    'apply' => [
+        'text' => 'Jaza fomu na uambatishe CV yako kama PDF. Ukimaliza utapata namba ya kumbukumbu.',
+        'program' => 'Programu',
+        'full_name' => 'Jina kamili',
+        'gender' => 'Jinsia',
+        'gender_none' => 'Sipendi kusema',
+        'genders' => ['female' => 'Mwanamke', 'male' => 'Mwanaume'],
+        'region' => 'Mkoa',
+        'institution' => 'Chuo au chuo kikuu',
+        'course' => 'Kozi uliyosoma',
+        'graduation_year' => 'Mwaka wa kuhitimu',
+        'motivation' => 'Kwa nini unataka kujiunga?',
+        'motivation_hint' => 'Sentensi chache zinatosha.',
+        'cv' => 'CV yako',
+        'cv_hint' => 'PDF pekee, isizidi MB 5.',
+        'cv_again' => 'Tafadhali chagua CV yako tena. PDF pekee, isizidi MB 5.',
+        'cv_invalid' => 'CV lazima iwe PDF isiyozidi MB 5.',
+        'too_large' => 'Faili ni kubwa mno',
+        'program_closed' => 'Programu hii imefungwa. Tafadhali chagua nyingine.',
+        'send' => 'Tuma maombi',
+        'none_title' => 'Hakuna programu iliyofunguliwa kwa sasa',
+        'none_text' => 'Tutumie ujumbe nasi tutakujulisha kuhusu nafasi zijazo.',
+    ],
+
+    'received' => [
+        'title' => 'Tumepokea maombi yako',
+        'text' => 'Asante, :name. Umeomba: :program.',
+        'reference' => 'Namba yako ya kumbukumbu',
+        'keep' => 'Andika namba hii au piga picha ya skrini. Itumie ukituuliza kuhusu maombi yako.',
+    ],
+
+    'form' => [
+        'name' => 'Jina lako',
+        'phone' => 'Namba ya simu',
+        'email' => 'Barua pepe',
+        'company' => 'Kampuni',
+        'service' => 'Huduma',
+        'message' => 'Ujumbe',
+        'optional' => 'si lazima',
+        'choose' => 'Chagua',
+        'any_service' => 'Huduma yoyote',
+        'send' => 'Tuma ujumbe',
+        'sending' => 'Inatuma…',
+        'privacy' => 'Tunatumia taarifa zako kukujibu tu.',
+        'leave_empty' => 'Acha sehemu hii wazi',
+        'check' => 'Tafadhali angalia sehemu zilizowekwa alama kisha utume tena.',
+        'phone_invalid' => 'Andika namba ya simu ya mkononi ya Tanzania, mfano 0766 577 780.',
+        'service_mismatch' => 'Huduma hii ni ya kampuni nyingine. Tafadhali chagua tena.',
+        'blocked' => 'Hatukuweza kutuma ujumbe huu. Tafadhali wasiliana nasi kwa WhatsApp.',
+        'too_many' => 'Ujumbe mwingi umetumwa kutoka kwenye mtandao wako ndani ya saa moja. Wasiliana nasi kwa WhatsApp au jaribu tena baadaye.',
+        'expired' => 'Ukurasa ulikaa wazi kwa muda mrefu. Tafadhali angalia taarifa zako kisha utume tena.',
+        'notify_message' => 'Tafadhali nijulishe :company ikifunguliwa.',
+    ],
+
+    'thanks' => [
+        'title' => 'Asante, tumepokea ujumbe wako',
+        'text' => ':name, ujumbe wako kuhusu :company umehifadhiwa. Endelea kwa WhatsApp kuongea nasi sasa.',
+        'notify' => ':name, tutakujulisha :company ikifunguliwa. Unaweza pia kuendelea kwa WhatsApp.',
+        'whatsapp' => 'Endelea kwa WhatsApp',
+    ],
+
+    'contact' => [
+        'label' => 'Mawasiliano',
+        'title' => 'Ongea na timu ya Edora',
+        'text' => 'Tuambie unahitaji kampuni gani nasi tutakujibu kwa WhatsApp.',
+        'phone' => 'Piga simu / WhatsApp',
+        'email' => 'Barua pepe',
+        'location' => 'Mahali tulipo',
+        'card_title' => 'Tutumie ujumbe',
+        'map' => 'Ramani ya Wajenzi, Dodoma',
+        'open_map' => 'Fungua kwenye Google Maps',
+    ],
+
+    'privacy' => [
+        'statistics' => 'Takwimu za wageni',
+        'google' => 'Tunatumia Google Analytics kuhesabu wanaotembelea tovuti na kuona kurasa zinazosomwa. Huhifadhi vidakuzi (cookies) kwenye kivinjari chako.',
+        'plausible' => 'Tunatumia Plausible kuhesabu wanaotembelea tovuti. Haitumii vidakuzi (cookies) wala haikusanyi taarifa binafsi.',
+    ],
+
+    'not_found' => [
+        'title' => 'Hatukuupata ukurasa huu',
+        'text' => 'Huenda kiungo ni cha zamani au kimeandikwa vibaya. Chagua kampuni hapa chini au rudi mwanzo.',
+    ],
+
+    'footer' => [
+        'call' => 'Piga simu / WhatsApp',
+        'visit' => 'Tutembelee',
+    ],
+
+];

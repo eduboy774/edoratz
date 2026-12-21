@@ -197,6 +197,14 @@ return [
     |
     */
 
-    'attributes' => [],
+    'attributes' => [
+        'company_id' => 'company',
+        'service_id' => 'service',
+        'program_id' => 'program',
+        'institution' => 'college or university',
+        'course' => 'course studied',
+        'motivation' => 'motivation',
+        'cv' => 'CV',
+    ],
 
 ];

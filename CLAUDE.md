@@ -1,47 +1,31 @@
-<laravel-boost-guidelines>
-# Laravel Application
+# edoratz.com - Edora Group website
 
-This repository contains a Laravel application. Complete the following setup before working on the user's request.
+The full specification is in docs/SRS.md. Follow it; requirement IDs (FR-xx, AD-xx, NF-xx) are referenced in commits.
 
-## Prerequisites
+## Stack
 
-Verify that PHP and Composer are available:
+Laravel 13, PHP 8.4, Blade + Tailwind 4 + Alpine.js, Filament 5 admin, MySQL 8 (SQLite locally and in tests), Pest, Vite.
 
-```sh
-php -v
-composer -V
-```
+These versions replace the ones in SRS section 10: Laravel 11 stopped getting security fixes in March 2026, PHP 8.2 stops at the end of December 2026, and the current Spatie packages need Laravel 12 or newer.
 
-If either command is unavailable, detect the user's operating system and install the prerequisites with the appropriate command:
+Filament has no official translation plugin after version 3, so admin forms need separate English and Kiswahili inputs for translatable fields.
 
-macOS:
+## Rules
 
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
-```
+- Server-rendered Blade pages, no SPA. Content must be readable without JavaScript.
+- Brand colours are Tailwind tokens in resources/css/app.css: navy, navy-light, cyan, teal, amber, page. Font Poppins.
+- All visitor-facing text through translation files or translatable fields (en, sw).
+- Never invent prices, statistics or package details; use [TBC] placeholders.
+- WhatsApp default number 255766577780. Build links with App\Support\WhatsApp.
+- Contact details are in App\Settings\SiteSettings, edited at /admin/settings. Do not use `@var array<...>` docblocks there: the settings package reads them as casts and fails.
+- Write Pest tests for every form and every admin permission.
+- Run `php artisan test` and `npm run build` before saying a phase is done.
 
-Windows PowerShell:
+## Phases (SRS section 11.2)
 
-```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
-```
-
-Linux:
-
-```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
-```
-
-After installation, ask the user to restart their terminal. If the agent needs the restarted shell to continue, ask the user to reopen their terminal and rerun their original prompt.
-
-## Agent Setup
-
-Install Laravel Boost from the application root before making application changes:
-
-```sh
-composer require laravel/boost --dev
-php artisan boost:install
-```
-
-Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
-</laravel-boost-guidelines>
+- [x] 1. Setup: base layout, languages, admin sign-in page
+- [x] 2. Data and seed: hero, share and gallery images use medialibrary collections on Company and Page, so there is no hero_image column
+- [x] 3. Public pages: `*stars*` around words in a page title make them amber
+- [x] 4. Forms: spam protection is shared in app/Http/Requests/PublicFormRequest.php. CVs are on the private `cvs` disk (storage/app/cvs): the admin download (phase 5) and the backups (phase 6) must use it
+- [x] 5. Admin panel: every screen needs a policy (strict authorization), translated fields use app/Filament/Support/Translated.php, and the staff change log never holds visitors' personal details
+- [x] 6. Polish and launch: titles, share images and schema.org are in resources/views/components/seo.blade.php. A page passes its model as `owner` to x-layout. Statistics load only in production

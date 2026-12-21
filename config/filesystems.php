@@ -38,6 +38,21 @@ return [
             'report' => false,
         ],
 
+        // Academy CVs. No 'url' and no 'serve', so nothing here can be opened by a web address (SRS section 7).
+        'cvs' => [
+            'driver' => 'local',
+            'root' => storage_path('app/cvs'),
+            'throw' => false,
+            'report' => true,
+        ],
+
+        // Daily backups (config/backup.php). Private, because they hold visitors' details.
+        'backups' => [
+            'driver' => 'local',
+            'root' => storage_path('app/backups'),
+            'throw' => true,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

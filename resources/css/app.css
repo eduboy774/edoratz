@@ -1,9 +1,106 @@
+/* Poppins, self-hosted. Latin covers English and Kiswahili; font-display is swap. */
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
+@import '@fontsource/poppins/latin-800.css';
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
 
+/* Brand tokens from SRS section 8 */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+    --color-navy: #0b1224;
+    --color-navy-light: #14213f;
+    --color-navy-line: #22406e;
+    --color-cyan: #22d3ee;
+    --color-teal: #0e7490;
+    --color-amber: #f5a623;
+    --color-page: #f5f7fb;
+    --color-body: #334155;
+    --color-muted: #475569;
+    --color-line: #e2e8f0;
+
+    --radius-card: 24px;
+    --radius-button: 12px;
+
+    --container-site: 1200px;
+}
+
+@layer base {
+    :focus-visible {
+        outline: 3px solid var(--color-cyan);
+        outline-offset: 3px;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-button px-6 py-3 font-bold transition-colors;
+    }
+
+    .icon {
+        stroke-width: 1.8;
+    }
+
+    /* Form inputs. 16px text stops iPhones from zooming in. */
+    .field {
+        @apply block min-h-12 w-full rounded-button border border-slate-500 bg-white px-4 py-2.5 text-base text-navy placeholder:text-slate-500;
+    }
+
+    select.field {
+        @apply appearance-none bg-no-repeat pr-11;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e7490' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-position: right 0.875rem center;
+        background-size: 1.25rem;
+    }
+
+    .field-invalid {
+        @apply border-2 border-red-700;
+    }
+
+    /* Text written in the admin editor (About, Privacy) */
+    .rich-text {
+        @apply text-lg leading-relaxed text-body;
+
+        > * {
+            @apply max-w-3xl;
+        }
+
+        > * + * {
+            @apply mt-4;
+        }
+
+        h2 {
+            @apply mt-10 text-[26px] font-extrabold leading-tight text-navy first:mt-0 lg:text-[32px];
+        }
+
+        h3 {
+            @apply mt-8 text-xl font-bold text-navy;
+        }
+
+        ul {
+            @apply list-disc space-y-2 pl-6;
+        }
+
+        ol {
+            @apply list-decimal space-y-2 pl-6;
+        }
+
+        a {
+            @apply font-semibold text-teal underline underline-offset-4;
+        }
+
+        strong {
+            @apply font-bold text-navy;
+        }
+    }
+}
+
+/* Without JavaScript, menus stay open and the buttons that toggle them are hidden (NF-09) */
+.js [x-cloak],
+html:not(.js) .js-only {
+    display: none !important;
 }
